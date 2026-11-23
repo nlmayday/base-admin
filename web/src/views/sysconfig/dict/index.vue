@@ -14,6 +14,7 @@ import {
 import ReStatusTag from "@/components/ReStatusTag/index.vue";
 import DictTypePanel from "./components/DictTypePanel.vue";
 import DictItemFormDialog from "./components/DictItemFormDialog.vue";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "SystemDict" });
 
@@ -204,12 +205,7 @@ function remove(row: DictItem): void {
                 {{ formatDateTime(row.createdAt) }}
               </template>
             </el-table-column>
-            <el-table-column
-              v-if="showRowActions"
-              label="操作"
-              width="130"
-              fixed="right"
-            >
+            <ReActionColumn v-if="showRowActions" width="130">
               <template #default="{ row }">
                 <el-button
                   v-perm="'system:dict:update'"
@@ -228,7 +224,7 @@ function remove(row: DictItem): void {
                   删除
                 </el-button>
               </template>
-            </el-table-column>
+            </ReActionColumn>
           </el-table>
         </el-card>
       </template>

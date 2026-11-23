@@ -11,6 +11,7 @@ import {
   type OnlineSession
 } from "@/api/security";
 import { describeAgent, relativeTime } from "./agent";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "AuthSessions" });
 
@@ -136,12 +137,7 @@ onMounted(reload);
             {{ formatDateTime(row.absoluteExpiresAt) }}
           </template>
         </el-table-column>
-        <el-table-column
-          v-if="canRevoke"
-          label="操作"
-          width="150"
-          fixed="right"
-        >
+        <ReActionColumn v-if="canRevoke" width="150">
           <template #default="{ row }">
             <el-button
               link
@@ -161,7 +157,7 @@ onMounted(reload);
               全部下线
             </el-button>
           </template>
-        </el-table-column>
+        </ReActionColumn>
         <template #empty>
           <el-empty description="暂无在线会话" :image-size="80" />
         </template>

@@ -28,6 +28,7 @@ import DeptTreePanel from "./components/DeptTreePanel.vue";
 import UserFormDialog from "./components/UserFormDialog.vue";
 import UserImportDialog from "./components/UserImportDialog.vue";
 import { hasPerm } from "@/utils/permission";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 /** 没有任何行操作权限时隐藏「操作」列 */
 const showRowActions = computed(() =>
@@ -255,12 +256,7 @@ onMounted(() => {
               {{ formatDateTime(row.lastLoginAt) }}
             </template>
           </el-table-column>
-          <el-table-column
-            v-if="showRowActions"
-            label="操作"
-            width="260"
-            fixed="right"
-          >
+          <ReActionColumn v-if="showRowActions" width="260">
             <template #default="{ row }">
               <el-button
                 v-perm="'iam:user:update'"
@@ -297,7 +293,7 @@ onMounted(() => {
                 删除
               </el-button>
             </template>
-          </el-table-column>
+          </ReActionColumn>
         </el-table>
         <el-pagination
           class="mt-3 justify-end"

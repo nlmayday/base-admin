@@ -27,6 +27,7 @@ export function canDelete(row: [[.TSUpper]]): boolean {
  * 都不会改动它，自定义的按钮和显示写在这里。
  * - place 为 "toolbar"：表格上方的按钮区
  * - place 为 "row"：每行的「操作」列，row 为当前行（同时把 hasRowActions 改为 true）
+ *   列宽按按钮自动撑开；一行露出的按钮超过 3 个时，次要的收进 el-dropdown「更多」
  * - place 为 "header"：表格上方的说明区（hasHeader 为 true 时）
  * - place 为 "expand"：展开行，row 为当前行（hasExpand 为 true 时）
  * - place 为 "cell"：cellColumns 中的列，column 为字段名，row 为当前行

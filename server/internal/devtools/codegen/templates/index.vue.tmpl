@@ -54,6 +54,7 @@ import { [[.IndexDictImport]] } from "@/composables/useDict";
 [[- if not .ReadOnly]]
 import [[.TSUpper]]FormDialog from "./components/[[.TSUpper]]FormDialog.vue";
 [[- end]]
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 import { extensionOptions } from "@/utils/extension";
 import [[.TSUpper]]Extension, * as [[.Lower]]Extension from "./components/[[.TSUpper]]Extension.vue";
 
@@ -451,12 +452,7 @@ onMounted(async () => {
         </el-table-column>
 [[- end]][[end]]
 [[- if not .ReadOnly]]
-        <el-table-column
-          v-if="showRowActions"
-          label="操作"
-          width="150"
-          fixed="right"
-        >
+        <ReActionColumn v-if="showRowActions" width="150">
           <template #default="{ row }">
             <el-button
               v-if="ext.canEdit(row as [[.TSUpper]])"
@@ -484,14 +480,9 @@ onMounted(async () => {
               @reload="reload"
             />
           </template>
-        </el-table-column>
+        </ReActionColumn>
 [[- else]]
-        <el-table-column
-          v-if="ext.hasRowActions"
-          label="操作"
-          width="150"
-          fixed="right"
-        >
+        <ReActionColumn v-if="ext.hasRowActions" width="150">
           <template #default="{ row }">
             <[[.TSUpper]]Extension
               place="row"
@@ -499,7 +490,7 @@ onMounted(async () => {
               @reload="reload"
             />
           </template>
-        </el-table-column>
+        </ReActionColumn>
 [[- end]]
       </el-table>
 [[- if .CountCap]]

@@ -26,6 +26,7 @@ import {
   rangeParams,
   statusTag
 } from "../utils";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "AuditOperation" });
 
@@ -325,7 +326,7 @@ onMounted(() => {
         <el-table-column prop="ip" label="IP" width="130" show-overflow-tooltip>
           <template #default="{ row }">{{ row.ip || "-" }}</template>
         </el-table-column>
-        <el-table-column label="操作" width="80" fixed="right" align="center">
+        <ReActionColumn width="80" align="center">
           <template #default="{ row }">
             <el-button
               link
@@ -335,7 +336,7 @@ onMounted(() => {
               详情
             </el-button>
           </template>
-        </el-table-column>
+        </ReActionColumn>
       </el-table>
       <div class="mt-3 flex flex-wrap items-center justify-end gap-3">
         <el-text v-if="pagination.totalCapped" type="warning" size="small">

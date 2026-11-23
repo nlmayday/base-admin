@@ -12,6 +12,7 @@ import {
 } from "@/api/devtools/agent";
 import CreateKeyDialog from "./components/CreateKeyDialog.vue";
 import { agentBaseUrl, agentPrompt, keyState, type KeyState } from "./prompt";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "DevtoolsAgent" });
 
@@ -166,7 +167,7 @@ onMounted(load);
             {{ formatDateTime((row as AgentKey).createdAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="90" fixed="right">
+        <ReActionColumn width="90">
           <template #default="{ row }">
             <el-button
               v-if="keyState(row as AgentKey) === 'active'"
@@ -177,7 +178,7 @@ onMounted(load);
               撤销
             </el-button>
           </template>
-        </el-table-column>
+        </ReActionColumn>
         <template #empty>
           <el-empty description="还没有密钥" :image-size="80" />
         </template>

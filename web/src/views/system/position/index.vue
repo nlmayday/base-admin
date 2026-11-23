@@ -11,6 +11,7 @@ import ReStatusTag from "@/components/ReStatusTag/index.vue";
 import PositionFormDialog from "./components/PositionFormDialog.vue";
 import { hasPerm } from "@/utils/permission";
 import { computed } from "vue";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 /** 没有任何行操作权限时隐藏「操作」列 */
 const showRowActions = computed(() =>
@@ -103,12 +104,7 @@ onMounted(reload);
           </template>
         </el-table-column>
         <el-table-column prop="remark" label="备注" min-width="160" />
-        <el-table-column
-          v-if="showRowActions"
-          label="操作"
-          width="150"
-          fixed="right"
-        >
+        <ReActionColumn v-if="showRowActions" width="150">
           <template #default="{ row }">
             <el-button
               v-perm="'iam:position:update'"
@@ -127,7 +123,7 @@ onMounted(reload);
               删除
             </el-button>
           </template>
-        </el-table-column>
+        </ReActionColumn>
       </el-table>
       <el-pagination
         class="mt-3 justify-end"

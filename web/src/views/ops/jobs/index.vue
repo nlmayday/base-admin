@@ -21,6 +21,7 @@ import {
 import RunStatusTag from "../shared/RunStatusTag.vue";
 import { describeCron } from "../shared/cron";
 import JobFormDialog from "./components/JobFormDialog.vue";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "OpsJobs" });
 
@@ -270,12 +271,7 @@ onMounted(() => {
             </div>
           </template>
         </el-table-column>
-        <el-table-column
-          v-if="showRowActions"
-          label="操作"
-          width="200"
-          fixed="right"
-        >
+        <ReActionColumn v-if="showRowActions" width="200">
           <template #default="{ row }">
             <el-button
               v-perm="'ops:job:execute'"
@@ -311,7 +307,7 @@ onMounted(() => {
               删除
             </el-button>
           </template>
-        </el-table-column>
+        </ReActionColumn>
       </el-table>
       <el-pagination
         class="mt-3 justify-end"

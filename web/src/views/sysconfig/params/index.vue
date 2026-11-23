@@ -15,6 +15,7 @@ import {
 } from "@/api/system/config";
 import ConfigFormDialog from "./components/ConfigFormDialog.vue";
 import ConfigHistoryDrawer from "./components/ConfigHistoryDrawer.vue";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "SystemConfig" });
 
@@ -283,7 +284,7 @@ onMounted(() => {
             {{ formatDateTime(row.updatedAt) }}
           </template>
         </el-table-column>
-        <el-table-column label="操作" width="170" fixed="right">
+        <ReActionColumn width="170">
           <template #default="{ row }">
             <el-tooltip
               v-if="canUpdate"
@@ -314,7 +315,7 @@ onMounted(() => {
               删除
             </el-button>
           </template>
-        </el-table-column>
+        </ReActionColumn>
       </el-table>
       <el-pagination
         class="mt-3 justify-end"

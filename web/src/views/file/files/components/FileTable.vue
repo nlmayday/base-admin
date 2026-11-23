@@ -5,6 +5,7 @@ import type { FileAction } from "../types";
 import { KIND_LABELS, KIND_TAG_TYPES, formatSize } from "../utils";
 import FileThumb from "./FileThumb.vue";
 import FileActions from "./FileActions.vue";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "FileTable" });
 
@@ -70,7 +71,7 @@ const emit = defineEmits<{
         formatDateTime(row.createdAt)
       }}</template>
     </el-table-column>
-    <el-table-column label="操作" width="190" fixed="right">
+    <ReActionColumn width="190">
       <template #default="{ row }">
         <div class="flex items-center">
           <el-button
@@ -101,6 +102,6 @@ const emit = defineEmits<{
           />
         </div>
       </template>
-    </el-table-column>
+    </ReActionColumn>
   </el-table>
 </template>

@@ -12,6 +12,7 @@ import {
 import { refreshMenus } from "@/router/utils";
 import MenuFormDialog from "./components/MenuFormDialog.vue";
 import { hasPerm } from "@/utils/permission";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 /** 没有任何行操作权限时隐藏「操作」列 */
 const showRowActions = computed(() =>
@@ -197,12 +198,7 @@ onMounted(reload);
             </el-tag>
           </template>
         </el-table-column>
-        <el-table-column
-          v-if="showRowActions"
-          label="操作"
-          width="200"
-          fixed="right"
-        >
+        <ReActionColumn v-if="showRowActions" width="200">
           <template #default="{ row }">
             <span
               v-if="row.type === 'perm'"
@@ -239,7 +235,7 @@ onMounted(reload);
               </el-button>
             </template>
           </template>
-        </el-table-column>
+        </ReActionColumn>
       </el-table>
     </el-card>
 

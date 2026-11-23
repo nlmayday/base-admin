@@ -14,6 +14,7 @@ import { formatDateTime } from "@/utils/format";
 import { hasPerm } from "@/utils/permission";
 import { useDict } from "@/composables/useDict";
 import NoticeFormDialog from "./components/NoticeFormDialog.vue";
+import ReActionColumn from "@/components/ReActionColumn/index.vue";
 
 defineOptions({ name: "NoticeNotice" });
 
@@ -187,12 +188,7 @@ onMounted(reload);
             {{ formatDateTime(row.publishedAt) }}
           </template>
         </el-table-column>
-        <el-table-column
-          v-if="showRowActions"
-          label="操作"
-          width="190"
-          fixed="right"
-        >
+        <ReActionColumn v-if="showRowActions" width="190">
           <template #default="{ row }">
             <el-button
               v-if="!row.publishedAt"
@@ -229,7 +225,7 @@ onMounted(reload);
               删除
             </el-button>
           </template>
-        </el-table-column>
+        </ReActionColumn>
       </el-table>
       <el-pagination
         class="mt-3 justify-end"
