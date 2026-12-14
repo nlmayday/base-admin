@@ -1,0 +1,58 @@
+:root {
+  --ba-surface: var(--el-bg-color);
+  --ba-canvas: var(--el-bg-color-page);
+  --ba-ink: var(--el-text-color-primary);
+  --ba-muted: var(--el-text-color-regular);
+  --ba-accent: var(--el-color-primary);
+  --ba-border: var(--el-border-color-lighter);
+  --ba-positive: #09754d;
+  --ba-negative: #bc3640;
+  --ba-gap: 16px;
+  --ba-padding: 20px;
+  --ba-radius: 10px;
+  --ba-shadow: 0 1px 3px rgb(0 0 0 / 5%);
+  --ba-title: 16px;
+  --ba-number: 28px;
+  --ba-row: 40px;
+  --ba-motion: 160ms;
+}
+
+html.dark {
+  --ba-positive: #67dfac;
+  --ba-negative: #ff939b;
+}
+
+body {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (width <= 640px) {
+  :root {
+    --ba-gap: 12px;
+    --ba-padding: 14px;
+    --ba-number: 24px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ba-motion: 0ms;
+  }
+}
+
+.ba-surface {
+  min-width: 0;
+  padding: var(--ba-padding);
+  color: var(--ba-ink);
+  background: var(--ba-surface);
+  border-radius: var(--ba-radius);
+  box-shadow: var(--ba-shadow);
+}
+
+.ba-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}

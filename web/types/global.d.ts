@@ -83,6 +83,8 @@ declare global {
    * @see {@link https://pure-admin.cn/pages/config/#platform-config-json}
    */
   interface PlatformConfigs {
+    /** 可见菜单路径对应的分组标题 */
+    MenuGroups?: Record<string, string>;
     Version?: string;
     Title?: string;
     FixedHeader?: boolean;

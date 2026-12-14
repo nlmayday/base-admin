@@ -1,0 +1,16 @@
+import { createApp } from "vue";
+import { setupStore } from "@/store";
+import { useElementPlus } from "@/plugins/elementPlus";
+import "@/style/reset.scss";
+import "@/style/index.scss";
+import "@/style/tailwind.css";
+import "element-plus/dist/index.css";
+import VueTippy from "vue-tippy";
+import "tippy.js/dist/tippy.css";
+import { IconifyIconOffline } from "@/components/ReIcon";
+import Gallery from "./Gallery.vue";
+const app = createApp(Gallery);
+setupStore(app);
+app.component("IconifyIconOffline", IconifyIconOffline);
+app.use(VueTippy);
+app.use(useElementPlus).mount("#app");

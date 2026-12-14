@@ -4,6 +4,8 @@
 
 可复用的通用后台管理系统模板：后端 Go + Gin，前端 Vue 3 + Element Plus（基于 pure-admin-thin）。架构基线见 [docs/rebuild-plan-v2.md](docs/rebuild-plan-v2.md)，P0 接口约定见 [docs/api-p0.md](docs/api-p0.md)，P1–P3 功能规划见 [docs/p1-p3-plan.md](docs/p1-p3-plan.md)。
 
+[前端基础组件与示例中心](docs/ui-guide.md) · 在 `web` 下运行 `pnpm examples` 打开 [组件示例](http://127.0.0.1:8849/examples.html)，支持预览、切换主题和复制 Vue 源码。
+
 ## 功能
 
 | 菜单 | 功能 |

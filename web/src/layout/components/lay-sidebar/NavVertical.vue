@@ -1,8 +1,10 @@
 <script setup lang="ts">
+import { menuSections } from "@/components/ReUI/menu";
+import MenuGroup from "@/components/ReUI/MenuGroup.vue";
 import { useRoute } from "vue-router";
 import { emitter } from "@/utils/mitt";
 import { useNav } from "@/layout/hooks/useNav";
-import { responsiveStorageNameSpace } from "@/config";
+import { getConfig, responsiveStorageNameSpace } from "@/config";
 import { storageLocal, isAllEmpty } from "@pureadmin/utils";
 import {
   EXTERNAL_PATH_PREFIX,
@@ -49,6 +51,10 @@ const menuData = computed(() => {
     ? subMenuData.value
     : usePermissionStoreHook().wholeMenus;
 });
+
+const sections = computed(() =>
+  menuSections(menuData.value, getConfig().MenuGroups)
+);
 
 const loading = computed(() =>
   pureApp.layout === "mix" ? false : menuData.value.length === 0 ? true : false
@@ -129,13 +135,20 @@ onBeforeUnmount(() => {
         :default-active="defaultActive"
         @select="onMenuSelect"
       >
-        <LaySidebarItem
-          v-for="routes in menuData"
-          :key="routes.path"
-          :item="routes"
-          :base-path="routes.path"
-          class="outer-most select-none"
-        />
+        <template v-for="section in sections" :key="section.items[0].path">
+          <MenuGroup
+            v-if="section.title"
+            :title="section.title"
+            :collapsed="isCollapse"
+          />
+          <LaySidebarItem
+            v-for="routes in section.items"
+            :key="routes.path"
+            :item="routes"
+            :base-path="routes.path"
+            class="outer-most select-none"
+          />
+        </template>
       </el-menu>
     </el-scrollbar>
     <LaySidebarCenterCollapse
