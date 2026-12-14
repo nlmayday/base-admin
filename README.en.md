@@ -2,7 +2,25 @@
 
 [简体中文](README.md) | English
 
-A reusable admin system template: a Go + Gin backend plus a Vue 3 + Element Plus frontend built on pure-admin-thin. The user interface is in Chinese; the Chinese menu names are given in parentheses below. The architecture baseline is [docs/rebuild-plan-v2.md](docs/rebuild-plan-v2.md), the P0 HTTP contract is [docs/api-p0.md](docs/api-p0.md), and the P1–P3 feature plan is [docs/p1-p3-plan.md](docs/p1-p3-plan.md). Some documents under `docs/` are in Chinese.
+Build an admin console with **Go + Gin** and **Vue 3 + Element Plus**. Start with role management, audit logs and monitoring, then generate a module from a PostgreSQL or MySQL table. The frontend builds on pure-admin-thin. The interface is in Chinese.
+
+[Quick start](#quick-start) · [Features](#features) · [Component guide](docs/ui-guide.md) · [Module guide](docs/module-guide.md)
+
+[![Dashboard with shortcuts, system health and a seven-day activity chart](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
+
+The dashboard shows shortcuts and metrics based on the signed-in user's permissions. These screenshots use demo data. Select any image to view it at full size.
+
+| Menu management | API reference |
+| --- | --- |
+| [![Menu tree with routes and permission codes](docs/screenshots/menus.png)](docs/screenshots/menus.png) | [![API parameters and response schema](docs/screenshots/api.png)](docs/screenshots/api.png) |
+| Inspect routes and permission codes, reorder menus and change icons. | Browse registered endpoints, inspect parameters and export OpenAPI 3 JSON. |
+| **Code generator** | **Component gallery · Dark mode** |
+| [![Field settings for a sample product table](docs/screenshots/codegen.png)](docs/screenshots/codegen.png) | [![Metric cards and charts in dark mode](docs/screenshots/examples.png)](docs/screenshots/examples.png) |
+| Choose table columns for forms, lists and search. Preview generated files before writing them. | Try responsive layouts, switch themes and copy Vue source code. |
+
+To explore the gallery without a backend, run `pnpm examples` in `web` after installing dependencies.
+
+[Architecture](docs/rebuild-plan-v2.md) · [P0 HTTP contract](docs/api-p0.md) · [P1–P3 roadmap](docs/p1-p3-plan.md) · Documentation is primarily in Chinese.
 
 ## Features
 

@@ -2,9 +2,25 @@
 
 简体中文 | [English](README.en.md)
 
-可复用的通用后台管理系统模板：后端 Go + Gin，前端 Vue 3 + Element Plus（基于 pure-admin-thin）。架构基线见 [docs/rebuild-plan-v2.md](docs/rebuild-plan-v2.md)，P0 接口约定见 [docs/api-p0.md](docs/api-p0.md)，P1–P3 功能规划见 [docs/p1-p3-plan.md](docs/p1-p3-plan.md)。
+基于 **Go + Gin** 和 **Vue 3 + Element Plus** 的通用后台管理模板。内置角色权限、日志审计和系统监控，支持从 PostgreSQL 或 MySQL 数据表生成业务模块。前端基于 pure-admin-thin。
 
-[前端基础组件与示例中心](docs/ui-guide.md) · 在 `web` 下运行 `pnpm examples` 打开 [组件示例](http://127.0.0.1:8849/examples.html)，支持预览、切换主题和复制 Vue 源码。
+[快速开始](#快速开始) · [功能清单](#功能) · [组件指南](docs/ui-guide.md) · [模块开发](docs/module-guide.md)
+
+[![工作台，展示常用入口、系统状态和近七天操作趋势](docs/screenshots/dashboard.png)](docs/screenshots/dashboard.png)
+
+工作台按当前用户的权限展示指标和快捷入口。截图使用演示数据，点击图片可查看原图。
+
+| 菜单管理 | 接口文档 |
+| --- | --- |
+| [![菜单树中的路由、组件和权限码](docs/screenshots/menus.png)](docs/screenshots/menus.png) | [![接口列表、请求参数与响应结构](docs/screenshots/api.png)](docs/screenshots/api.png) |
+| 在菜单树中查看路由和权限码，调整菜单顺序、图标与可见性。 | 按模块浏览已注册的接口，查看参数和响应结构，导出 OpenAPI 3 JSON。 |
+| **代码生成** | **组件示例 · 深色模式** |
+| [![商品示例表的字段与搜索配置](docs/screenshots/codegen.png)](docs/screenshots/codegen.png) | [![深色主题下的指标卡、趋势图和排行](docs/screenshots/examples.png)](docs/screenshots/examples.png) |
+| 选定数据表后，配置列表字段、表单控件和搜索方式，写入项目前可预览生成的文件。 | 试用响应式布局、切换明暗主题，直接复制示例的 Vue 源码。 |
+
+只想体验组件？安装前端依赖后，在 `web` 目录运行 `pnpm examples`，无需启动后端。
+
+[架构设计](docs/rebuild-plan-v2.md) · [P0 接口约定](docs/api-p0.md) · [P1–P3 功能规划](docs/p1-p3-plan.md)
 
 ## 功能
 
